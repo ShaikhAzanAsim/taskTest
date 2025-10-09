@@ -1,0 +1,96 @@
+# 🧠 Classical Edge-Based Object Detection in Video
+
+This project demonstrates **classical computer vision techniques** to detect objects in a video using **Canny**, **Laplacian**, and **Sobel** edge detectors combined with **contour analysis**.  
+It works on any input video and outputs both a **live preview** and a **processed output video** with bounding boxes drawn around detected objects.
+
+---
+
+## 📌 Features
+
+- ✅ **Canny + Contours** based object detection  
+- ✅ **Laplacian + Sobel + Contours** based object detection  
+- ✅ Real-time display at reduced resolution for efficiency  
+- ✅ Saves processed output as `.mp4`  
+- ✅ Classical CV techniques only — no deep learning required
+
+---
+
+## 🛠 Requirements
+
+- Python 3.7+
+- OpenCV
+- NumPy
+
+Install the required libraries using:
+
+```bash
+pip install opencv-python numpy
+
+
+🚀 Usage
+1️⃣ Canny + Contours Detection
+
+This script detects edges using the Canny algorithm and finds contours to identify objects.
+
+Run:
+
+python canny_contours.py
+
+
+Input: bag.mp4
+
+Output:
+
+Live window showing bounding boxes on detected objects (resized to ¼ of original size)
+
+CannyContours.mp4 saved with detections drawn on the original frames
+
+Technique Summary:
+
+Convert frame to grayscale
+
+Apply Canny edge detection (cv2.Canny)
+
+Find contours (cv2.findContours)
+
+Draw bounding boxes for contours above a set area threshold
+
+2️⃣ Laplacian + Sobel + Contours Detection
+
+This script uses Sobel filters to detect horizontal and vertical gradients, combines them, and applies Laplacian for second derivative edge detection. The edges are then thresholded and used to find object contours.
+
+Run:
+
+python laplacian_sobel_contours.py
+
+
+Input: bag.mp4
+
+Output:
+
+Live window showing bounding boxes on detected objects (¼ size)
+
+LaplacianSobelContours.mp4 saved with red bounding boxes
+
+Technique Summary:
+
+Convert frame to grayscale
+
+Apply Sobel X and Y filters and combine the results
+
+Apply Laplacian to detect subtle edges
+
+Threshold Laplacian edges to get clean contours
+
+Draw bounding boxes on detected objects
+
+
+
+
+
+| Method        | Purpose                                           | Advantages                                      | Drawbacks                                 |
+| ------------- | ------------------------------------------------- | ----------------------------------------------- | ----------------------------------------- |
+| **Canny**     | First-order gradient edge detection               | Strong, clean edges; good for structured shapes | May miss faint edges; threshold sensitive |
+| **Sobel**     | Gradient detection in X and Y directions          | Highlights directional edges                    | Sensitive to noise                        |
+| **Laplacian** | Second derivative edge detection (zero-crossings) | Picks up subtle intensity changes               | Edges may be faint; requires thresholding |
+| **Contours**  | Shape boundary detection on binary edge maps      | Easy to find bounding boxes                     | Sensitive to preprocessing quality        |
