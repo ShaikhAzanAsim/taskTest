@@ -87,10 +87,3 @@ Draw bounding boxes on detected objects
 
 
 
-
-| Method        | Purpose                                           | Advantages                                      | Drawbacks                                 |
-| ------------- | ------------------------------------------------- | ----------------------------------------------- | ----------------------------------------- |
-| **Canny**     | First-order gradient edge detection               | Strong, clean edges; good for structured shapes | May miss faint edges; threshold sensitive |
-| **Sobel**     | Gradient detection in X and Y directions          | Highlights directional edges                    | Sensitive to noise                        |
-| **Laplacian** | Second derivative edge detection (zero-crossings) | Picks up subtle intensity changes               | Edges may be faint; requires thresholding |
-| **Contours**  | Shape boundary detection on binary edge maps      | Easy to find bounding boxes                     | Sensitive to preprocessing quality        |
